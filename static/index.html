@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Innotium AI 보안 사고 분석 시스템</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Markdown 렌더링용 -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/15.0.7/marked.min.js"></script>
+</head>
+<body>
+
+    <!-- 배경 장식 -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow--1"></div>
+    <div class="bg-glow bg-glow--2"></div>
+
+    <div class="container">
+
+        <!-- 헤더 -->
+        <header>
+            <div class="header-badge">AI-Powered Security Analysis</div>
+            <h1>
+                <span class="header-icon">
+                    <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </span>
+                Innotium 보안 사고 분석
+            </h1>
+            <p class="header-desc">실제 보안 사고를 입력하면 AI가 이노티움 제품으로<br>어떻게 예방할 수 있었는지 분석합니다</p>
+        </header>
+
+        <!-- 메인 -->
+        <main>
+            <!-- 입력 섹션 -->
+            <div class="input-section">
+                <div class="section-label">
+                    <span class="label-dot"></span>
+                    보안 사고 내용 입력
+                </div>
+                <textarea 
+                    id="incidentInput" 
+                    placeholder="예시: 2024년 3월, A병원에서 직원이 피싱 이메일의 첨부파일을 열어 랜섬웨어에 감염되었습니다. 전체 환자 데이터베이스가 암호화되었고, 공격자는 복구키 대가로 5억원을 요구했습니다. 병원은 별도 백업이 없어 2주간 수기 진료를 진행해야 했습니다."
+                    rows="6"
+                    spellcheck="false"></textarea>
+                <div class="input-footer">
+                    <span class="hint">Ctrl + Enter로 빠른 분석</span>
+                    <button id="analyzeBtn" onclick="analyzeIncident()">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        분석 시작
+                    </button>
+                </div>
+            </div>
+
+            <!-- 로딩 섹션 -->
+            <div id="loadingSection" class="loading-section" style="display: none;">
+                <div class="loading-ring">
+                    <div class="ring-segment"></div>
+                    <div class="ring-segment"></div>
+                    <div class="ring-segment"></div>
+                </div>
+                <p class="loading-text">AI가 보안 사고를 분석하고 있습니다<span class="loading-dots"></span></p>
+                <p class="loading-sub">사고 유형 파악 → 공격 벡터 분석 → 제품 매칭 중</p>
+            </div>
+
+            <!-- 결과 섹션 -->
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="result-header">
+                    <div class="section-label">
+                        <span class="label-dot label-dot--success"></span>
+                        분석 완료
+                    </div>
+                    <button class="btn-reset" onclick="resetAnalysis()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                        </svg>
+                        새 분석
+                    </button>
+                </div>
+                <div id="analysisResult" class="analysis-result markdown-body"></div>
+                <div class="download-bar">
+                    <span class="download-label">보고서 내보내기</span>
+                    <div class="download-buttons">
+                        <button class="btn-download btn-download--docx" onclick="downloadDocx()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            Word (.docx)
+                        </button>
+                        <button class="btn-download btn-download--md" onclick="downloadMarkdown()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            텍스트 (.md)
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 푸터 -->
+        <footer>
+            <div class="footer-products">
+                <span class="product-chip">innoECM</span>
+                <span class="product-chip">SecureZone</span>
+                <span class="product-chip">nPouch</span>
+                <span class="product-chip">innoMark</span>
+                <span class="product-chip">RansomCruncher</span>
+                <span class="product-chip">LizardBackup</span>
+            </div>
+            <p>Powered by Gemini AI · Innotium Security Platform v11</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
